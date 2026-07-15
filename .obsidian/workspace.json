@@ -185,9 +185,28 @@
   },
   "active": "e92a1f6ed3c34665",
   "lastOpenFiles": [
+    "README.md",
+    "AWS-Certified-ML-Engineer-Associate-Slides.pdf",
+    "Unconfirmed 567976.crdownload",
+    "MLA-C01-Materials/Transformers_MLCourse_SageMaker.ipynb",
+    "MLA-C01-Materials/weather.py",
+    "MLA-C01-Materials/TF-IDF.ipynb",
+    "MLA-C01-Materials/subset-small.tsv",
+    "MLA-C01-Materials/mnist-train-cnn.py",
+    "MLA-C01-Materials/keras-mnist-sagemaker.ipynb",
+    "MLA-C01-Materials/Keras-CNN-Tuning.ipynb",
+    "MLA-C01-Materials/instructor-data.csv",
+    "MLA-C01-Materials/s3/coffee.jpg",
+    "MLA-C01-Materials/s3/beach.jpg",
+    "MLA-C01-Materials/code/s3/coffee.jpg",
+    "MLA-C01-Materials/code/s3/beach.jpg",
+    "MLA-C01-Materials/code/cdk/images/swans.jpeg",
+    "MLA-C01-Materials/code/cdk/images/penguins.jpeg",
+    "MLA-C01-Materials/code/cdk/images/kid_and_pigeons.jpeg",
+    "MLA-C01-Materials/cdk/images/swans.jpeg",
+    "MLA-C01-Materials/cdk/images/penguins.jpeg",
+    "MLA-C01-Materials/cdk/images/kid_and_pigeons.jpeg",
     "Data Engineering Fundamentals.md",
-    "Data WareHouse, Lakes.md",
-    "Untitled 1.base",
-    "Untitled.base"
+    "Data WareHouse, Lakes.md"
   ]
 }
