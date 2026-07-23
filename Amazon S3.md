@@ -1,0 +1,28 @@
+Storage System
+
+- ## Buckets
+	- Amazon S3 allows people to store objects  in buckets(dir)
+	- S3 looks like a global service but buckets are at regional level
+	- Naming: 
+		- **Shared Global Namespace** - have globally unique name across all regions and accounts
+		- **Account Regional Namespace** - allows for "reuse" of the same bucket name across regions
+		- Naming Constraints:
+			- No Uppercase, underscore
+			- No IP
+			- Must start with lowercase or number
+			- must NOT start with prefix xn--
+			- must NOT end with suffix -s3alias
+- ## Objects 
+	- Objects have a key
+	- Key is the FULL path:
+		- s3://bucket1/folder/file.txt
+	- key is composed of prefix + obj name
+	- There is no concept of dirs in buckets(it only looks like it)
+	- They are jsut keys with long names containing "/"  (like linux paths)
+	- Objects values are contents 
+		- Max size: 50 TB
+		- must use "multi-part upload" for file more than 5GB
+	- MetaData
+	- Tags(Unicode key/value pair- upto 10) useful for security / lifecycle
+	- Version ID (if versioning enabled)
+	- 

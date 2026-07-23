@@ -63,3 +63,5 @@ Examples:
 - Delta Lake(Open sources, brings ACID transactions)
 - Databricks Lakehouse Platform
 - Azure Synapse Analytics
+## Data Mesh
+**Data Mesh** is a modern way of managing data in a large organization where **each business team owns and manages its own data as a product**, instead of relying on a single central data team.

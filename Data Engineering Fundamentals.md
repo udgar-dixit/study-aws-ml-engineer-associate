@@ -1,4 +1,4 @@
-**Types of Data:**
+## Types of Data:
 1. Structured
 	1. Data is organized in a defined manner or schema, typically found in RDS
 	2. Characteristics: 
@@ -27,7 +27,7 @@
 		2. Email headers(mix of structured fields like date, subject etc and unstructured body)
 		3. Logs(contains all kinds of info in each line)
 
-**Properties of Data**
+## Properties of Data
 1. Volume
 2. Velocity( refers to speed at which data is generate, collected and processed)
 3. Variety(types of Data)
