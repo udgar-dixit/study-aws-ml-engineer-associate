@@ -20,9 +20,15 @@
               "icon": "lucide-file",
               "title": "Amazon S3"
             }
-          },
+          }
+        ]
+      },
+      {
+        "id": "17fc5f2e8a160cbd",
+        "type": "tabs",
+        "children": [
           {
-            "id": "5979556ef63681cb",
+            "id": "6ca2dd054dc39eb5",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -35,8 +41,7 @@
               "title": "Home"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -198,16 +203,17 @@
       "bases:Create new base": false
     }
   },
-  "active": "5979556ef63681cb",
+  "active": "0bed86bedd6f62f9",
   "lastOpenFiles": [
-    "Amazon S3.md",
     "Home.md",
+    "Amazon S3.md",
     "Data Sources and Data Format.md",
-    "ETL and ETL Pipelines and Orchestration.md",
-    "README.md",
-    "Data WareHouse, Lakes, Lakehouse, Mesh.md",
-    "Data Engineering Fundamentals.md",
+    "StorageClassComparison.png",
     "AWS-Certified-ML-Engineer-Associate-Slides.pdf",
+    "README.md",
+    "Data Engineering Fundamentals.md",
+    "Data WareHouse, Lakes, Lakehouse, Mesh.md",
+    "ETL and ETL Pipelines and Orchestration.md",
     "Unconfirmed 567976.crdownload",
     "MLA-C01-Materials/Transformers_MLCourse_SageMaker.ipynb",
     "MLA-C01-Materials/weather.py",
@@ -225,7 +231,6 @@
     "MLA-C01-Materials/code/cdk/images/penguins.jpeg",
     "MLA-C01-Materials/code/cdk/images/kid_and_pigeons.jpeg",
     "MLA-C01-Materials/cdk/images/swans.jpeg",
-    "MLA-C01-Materials/cdk/images/penguins.jpeg",
-    "MLA-C01-Materials/cdk/images/kid_and_pigeons.jpeg"
+    "MLA-C01-Materials/cdk/images/penguins.jpeg"
   ]
 }

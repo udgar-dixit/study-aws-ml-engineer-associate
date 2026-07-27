@@ -14,7 +14,6 @@
 	- **Warehouse vs Lake**
 	- **Data Mesh** is a modern way of managing data in a large organization where **each business team owns and manages its own data as a product**, instead of relying on a single central data team.
 - [[ETL and ETL Pipelines and Orchestration]]
-- [[ETL and ETL Pipelines and Orchestration]]
 	-  ETL stands for Extract, Transform, Load. it's a process used to move data from source systems into a data warehouse.
 - [[Data Sources and Data Format]]
 	- Data Sources:
@@ -22,7 +21,22 @@
 	- Data Formats:
 		- CSV, JSON, Avro, Parquet, etc
 - [[Amazon S3]]
-	- Storage System
+	- About S3
 		- Buckets
 		- Objects
-- 
+		- Security 
+		- Bucket Policy
+		- Versioning
+		- Durability and Availability 
+		- Replication
+	- S3 Storage Classes
+		-  Amazon S3 Standard 
+			-  Amazon S3 Standard - General Purpose
+			- Amazon S3 Standard - Infrequent Access ( AI)
+			- Amazon S3 One Zone -Infrequent Access 
+		- Amazon S3 Glacier
+			- Amazon S3 Glacier Instant Retrieval
+			- Amazon S3 Glacier Flexible Retrieval
+			- Amazon S3 Glacier Deep Archive
+		- Amazon S3 Intelligent Tiering
+	- 

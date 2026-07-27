@@ -1,4 +1,4 @@
-Storage System
+About S3
 
 - ## Buckets
 	- Amazon S3 allows people to store objects  in buckets(dir)
@@ -12,6 +12,7 @@ Storage System
 			- Must start with lowercase or number
 			- must NOT start with prefix xn--
 			- must NOT end with suffix -s3alias
+
 - ## Objects 
 	- Objects have a key
 	- Key is the FULL path:
@@ -25,4 +26,118 @@ Storage System
 	- MetaData
 	- Tags(Unicode key/value pair- upto 10) useful for security / lifecycle
 	- Version ID (if versioning enabled)
-	- 
+
+- ## Security
+	- **User-Based**:  IAM policies - which API calls should be allowed for a specific user from IAM
+	- **Resource-Based** 
+		- Bucket Polices = bucket wide rules from the S3 console - allows cross account
+		- Object Access Control List (ACL) - finer grain (can be disabled)
+		- Bucket Access Control List(ACL) - less common (can be disabled)
+	- Note: an IAM principal can access an S3 object if 
+		- The user IAM permission ALLOW it **OR** the resources policy ALLOWS it
+		- **AND**  there is no explict DENY
+	- **Encryption**: encrypt objects in Amazon S3 using encryption keys
+
+- ## Bucket Policy
+	- **JSON Based Policies**
+		- Resources: buckets and objects
+		- Effect: ALLOW/ DENY
+		- Actions: Set of APIs to Allow or Deny
+		- Principal: The account or user to apply the policy to
+	- **Use S3 bucket policy to:**
+		- Grant public access to the bucket
+		- Force objects to be encrypted at upload
+		- Grant access to another account (Cross Account)
+
+- ## Versioning
+	- Enabled at bucket level
+	- Same key overwrite will change the version: 1,23,..
+	- Best practice to  version objects
+		- protect unintended deletes(ability to restore a version)
+		- Easy roll back to previous version
+	- Notes
+		- files that not versioned prior to enabling version will have "null" versions
+		- Suspending versioning doesn't delete previous versions
+- ## Durability and Availability 
+	- **Durability:**  High durability (99.999999999%, 11 9s) of objects across multiple AZ
+		- Same for all storage classes
+	- **Availability:** Measures how readily available a service is:
+		- Varies depending on storage class
+		- Example: S3 Standard has 99.99% availability = not available 53 minutes a year
+
+- ## Replication
+	- **Must enable version** in  source and destination buckets
+	- **Cross-Region Replication (CRR)**
+	- **Same-Region Replication (SRR)**
+	- Bucket can be in different accounts 
+	- Copying is asynchronous
+	- Must give proper IAM permissions to S3
+	- First time enabling replication, allows older objects to be replicated
+	- Optionally, existing objects can be replicated using **S3 Batch Replication **
+		- Replicates existing and failed objects
+	- For DELETE Operations:
+		- Can replicate delete markers from source to target (optional setting)
+		- Deletions with a version ID are not replicated (to avoid malicious deletes)
+	- No "chaining" of replication
+		- if bucket1 has replication into bucket2, which has replication into bucket3
+		- then objects created in bucekt1 are NOT replicated to bucket3
+
+	-  **Use Case**: 
+		- CRR:  Compliance, lower latency access, replication across accounts
+		- SRR: log aggregation, live replication between PROD and Test accounts 
+
+- ## S3 Storage Classes
+	- **NOTE**: Can move between classes manually or using S3 lifecycle configurations
+		- Is only for Objects not Buckets
+	-  **Amazon S3 Standard** 
+		-  Amazon S3 Standard - General Purpose
+		- Amazon S3 Standard - Infrequent Access ( AI)
+		- Amazon S3 One Zone -Infrequent Access 
+	- **Amazon S3 Glacier**
+		- Amazon S3 Glacier Instant Retrieval
+		- Amazon S3 Glacier Flexible Retrieval
+		- Amazon S3 Glacier Deep Archive
+	- **Amazon S3 Intelligent Tiering**
+
+	- ### Amazon S3 Standard - General Purpose
+		- 99.99% availability
+		- Used for frequently accessed data
+		- low latency and high throughput
+		- Sustain 2 concurrent facility failures
+		- **Use case:** Big Data analytics, mobile & gaming apps, content distribution
+	
+		- **For data less frequently accessed but requires rapid access when needed**
+		- ### Amazon S3 Standard - Infrequent Access (S3 Standard-AI) 
+			- 
+			- Lower cost than S3 Standard
+			- 99.9% availability 
+			- **Use case:**  Disaster Recovery, backups
+		- ### Amazon S3 One Zone -Infrequent Access (S3 One Zone-AI)
+			- High durability (99.999999999%) in a single AZ; data lost when AZ is destroyed
+			- 99.5 % availability
+			- **Use Case:** Storing secondary backup copies of on-premise data or data that can be recreated
+
+	- ### Amazon S3 Glacier
+		- Low-cost object storage meant for archiving/backup
+		- pricing: priced for storage + retrieval 
+
+		- ### Amazon S3 Glacier Instant Retrieval
+			- Millisec retrieval, great for data access once a quarter
+			- Minimum storage duration: 90 Days
+		- ### Amazon S3 Glacier Flexible Retrieval
+			- Expedited (1 to 5 minutes), Standard(3 to 5 hours), Bulk (5 to 12 hours, free) 
+			- Minimum storage duration: 90 Days
+		- ### Amazon S3 Glacier Deep Archive - for long term storage
+			- Standrad(12hours), Bulk(48hours)
+			- Minimum storage duration: 180 Days
+
+	- ### S3 Intelligent Tiering
+	- Small monthly monitoring and auto-tiering fee
+	- Moves objects automatically between Access Tiers based on usage
+	- There are not retrieval charges
+	- **Frequent Access Tier(Automatic):**  Default tier
+	- **Infrequent Access Tier(Automatic):**  Objects not accessed for 30days
+	- **Archive Instant Tier(Automatic):**  Objects not accessed for 90days
+	- **Archive Access Tier(Optional):**  Configurable from 90days to 700+ days
+	- **Deep Archive Access Tier(Optional):**  Configurable from 180days to 700+ days
+	- ![[StorageClassComparison.png]]
